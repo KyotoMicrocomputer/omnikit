@@ -534,14 +534,6 @@ typedef struct _OmniGroupColumnBuilderIface OmniGroupColumnBuilderIface;
 typedef struct _OmniAggregationGroupBuilder OmniAggregationGroupBuilder;
 typedef struct _OmniAggregationGroupBuilderIface OmniAggregationGroupBuilderIface;
 
-#define OMNI_TYPE_TEXT_DETAIL_BUILDER (omni_text_detail_builder_get_type ())
-#define OMNI_TEXT_DETAIL_BUILDER(obj) (G_TYPE_CHECK_INSTANCE_CAST ((obj), OMNI_TYPE_TEXT_DETAIL_BUILDER, OmniTextDetailBuilder))
-#define OMNI_IS_TEXT_DETAIL_BUILDER(obj) (G_TYPE_CHECK_INSTANCE_TYPE ((obj), OMNI_TYPE_TEXT_DETAIL_BUILDER))
-#define OMNI_TEXT_DETAIL_BUILDER_GET_INTERFACE(obj) (G_TYPE_INSTANCE_GET_INTERFACE ((obj), OMNI_TYPE_TEXT_DETAIL_BUILDER, OmniTextDetailBuilderIface))
-
-typedef struct _OmniTextDetailBuilder OmniTextDetailBuilder;
-typedef struct _OmniTextDetailBuilderIface OmniTextDetailBuilderIface;
-
 #define OMNI_TYPE_STREAM_DEBUG_TRACK_BUILDER (omni_stream_debug_track_builder_get_type ())
 #define OMNI_STREAM_DEBUG_TRACK_BUILDER(obj) (G_TYPE_CHECK_INSTANCE_CAST ((obj), OMNI_TYPE_STREAM_DEBUG_TRACK_BUILDER, OmniStreamDebugTrackBuilder))
 #define OMNI_IS_STREAM_DEBUG_TRACK_BUILDER(obj) (G_TYPE_CHECK_INSTANCE_TYPE ((obj), OMNI_TYPE_STREAM_DEBUG_TRACK_BUILDER))
@@ -964,10 +956,6 @@ struct _OmniAggregationDetailBuilderIface {
 	void (*set_call_stack_missing_caller) (OmniAggregationDetailBuilder* self, gboolean value);
 };
 
-struct _OmniTextDetailBuilderIface {
-	GTypeInterface parent_iface;
-};
-
 struct _OmniTrackBuilderIface {
 	GTypeInterface parent_iface;
 	OmniGroupFieldBuilder* (*append_group_field_with_sql) (OmniTrackBuilder* self, const gchar* sql);
@@ -976,7 +964,6 @@ struct _OmniTrackBuilderIface {
 	OmniPlotSummaryBuilder* (*add_plot_summary) (OmniTrackBuilder* self);
 	OmniListingDetailBuilder* (*add_listing_detail) (OmniTrackBuilder* self, gint32 stream_handle, const gchar* time_field_name);
 	OmniAggregationDetailBuilder* (*add_aggregation_detail) (OmniTrackBuilder* self);
-	OmniTextDetailBuilder* (*add_text_detail) (OmniTrackBuilder* self, gint32 stream_handle, const gchar* time_field_name, const gchar* text_field_name);
 	void (*set_id) (OmniTrackBuilder* self, const gchar* value);
 	void (*set_title) (OmniTrackBuilder* self, const gchar* value);
 	void (*set_group_values) (OmniTrackBuilder* self, OmniArrowRecordBatch* value);
@@ -1365,7 +1352,6 @@ VALA_EXTERN GType omni_group_column_builder_get_type (void) G_GNUC_CONST ;
 VALA_EXTERN GType omni_aggregation_group_builder_get_type (void) G_GNUC_CONST ;
 G_DEFINE_AUTOPTR_CLEANUP_FUNC (OmniAggregationGroupBuilder, g_object_unref)
 VALA_EXTERN GType omni_aggregation_detail_builder_get_type (void) G_GNUC_CONST ;
-VALA_EXTERN GType omni_text_detail_builder_get_type (void) G_GNUC_CONST ;
 VALA_EXTERN GType omni_track_builder_get_type (void) G_GNUC_CONST ;
 G_DEFINE_AUTOPTR_CLEANUP_FUNC (OmniTrackBuilder, g_object_unref)
 VALA_EXTERN GType omni_stream_debug_track_builder_get_type (void) G_GNUC_CONST ;
@@ -1503,10 +1489,6 @@ VALA_EXTERN OmniListingDetailBuilder* omni_track_builder_add_listing_detail (Omn
                                                                  gint32 stream_handle,
                                                                  const gchar* time_field_name);
 VALA_EXTERN OmniAggregationDetailBuilder* omni_track_builder_add_aggregation_detail (OmniTrackBuilder* self);
-VALA_EXTERN OmniTextDetailBuilder* omni_track_builder_add_text_detail (OmniTrackBuilder* self,
-                                                           gint32 stream_handle,
-                                                           const gchar* time_field_name,
-                                                           const gchar* text_field_name);
 VALA_EXTERN void omni_track_builder_set_id (OmniTrackBuilder* self,
                                 const gchar* value);
 VALA_EXTERN void omni_track_builder_set_title (OmniTrackBuilder* self,
