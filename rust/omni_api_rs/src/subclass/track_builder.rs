@@ -4,7 +4,7 @@ use glib::{subclass::prelude::*, translate::*};
 
 use crate::{
     AggregationDetailBuilder, ArrowRecordBatch, GroupFieldBuilder, ListingDetailBuilder,
-    PlotSummaryBuilder, RichSummaryBuilder, SimpleSummaryBuilder, TextDetailBuilder, TrackBuilder,
+    PlotSummaryBuilder, RichSummaryBuilder, SimpleSummaryBuilder, TrackBuilder,
 };
 
 pub trait TrackBuilderImpl: ObjectImpl {
@@ -23,12 +23,6 @@ pub trait TrackBuilderImpl: ObjectImpl {
         time_field_name: &str,
     ) -> Option<ListingDetailBuilder>;
     fn add_aggregation_detail(&self) -> Option<AggregationDetailBuilder>;
-    fn add_text_detail(
-        &self,
-        stream_handle: i32,
-        time_field_name: &str,
-        text_field_name: &str,
-    ) -> Option<TextDetailBuilder>;
     fn set_id(&self, value: Option<&str>);
     fn set_title(&self, value: Option<&str>);
 }
@@ -43,7 +37,6 @@ unsafe impl<T: TrackBuilderImpl> IsImplementable<T> for TrackBuilder {
         iface.add_plot_summary = Some(track_builder_add_plot_summary::<T>);
         iface.add_listing_detail = Some(track_builder_add_listing_detail::<T>);
         iface.add_aggregation_detail = Some(track_builder_add_aggregation_detail::<T>);
-        iface.add_text_detail = Some(track_builder_add_text_detail::<T>);
         iface.set_id = Some(track_builder_set_id::<T>);
         iface.set_title = Some(track_builder_set_title::<T>);
     }
@@ -128,24 +121,6 @@ unsafe extern "C" fn track_builder_add_aggregation_detail<T: TrackBuilderImpl>(
     let this_imp = this_instance.imp();
 
     this_imp.add_aggregation_detail().into_glib_ptr()
-}
-
-unsafe extern "C" fn track_builder_add_text_detail<T: TrackBuilderImpl>(
-    p_this: *mut ffi::OmniTrackBuilder,
-    stream_handle: i32,
-    time_field_name: *const c_char,
-    text_field_name: *const c_char,
-) -> *mut ffi::OmniTextDetailBuilder {
-    let this_instance = &*(p_this as *mut T::Instance);
-    let this_imp = this_instance.imp();
-
-    this_imp
-        .add_text_detail(
-            stream_handle,
-            &glib::GString::from_glib_borrow(time_field_name),
-            &glib::GString::from_glib_borrow(text_field_name),
-        )
-        .into_glib_ptr()
 }
 
 unsafe extern "C" fn track_builder_set_id<T: TrackBuilderImpl>(

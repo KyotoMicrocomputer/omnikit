@@ -8450,46 +8450,6 @@ exactly once for the returned object.</doc>
 				</instance-parameter>
 			</parameters>
 		</virtual-method>
-		<method name="add_text_detail" c:identifier="omni_track_builder_add_text_detail">
-			<doc xml:whitespace="preserve" filename="" line="0">Add a text detail visualizer.</doc>
-			<return-value transfer-ownership="full">
-				<type name="Omni.TextDetailBuilder" c:type="OmniTextDetailBuilder*"/>
-			</return-value>
-			<parameters>
-				<instance-parameter name="self" transfer-ownership="none">
-					<type name="Omni.TrackBuilder" c:type="OmniTrackBuilder*"/>
-				</instance-parameter>
-				<parameter name="stream_handle" transfer-ownership="none">
-					<type name="gint32" c:type="gint32"/>
-				</parameter>
-				<parameter name="time_field_name" transfer-ownership="none">
-					<type name="utf8" c:type="const gchar*"/>
-				</parameter>
-				<parameter name="text_field_name" transfer-ownership="none">
-					<type name="utf8" c:type="const gchar*"/>
-				</parameter>
-			</parameters>
-		</method>
-		<virtual-method name="add_text_detail" invoker="add_text_detail">
-			<doc xml:whitespace="preserve" filename="" line="0">Add a text detail visualizer.</doc>
-			<return-value transfer-ownership="full">
-				<type name="Omni.TextDetailBuilder" c:type="OmniTextDetailBuilder*"/>
-			</return-value>
-			<parameters>
-				<instance-parameter name="self" transfer-ownership="none">
-					<type name="Omni.TrackBuilder" c:type="OmniTrackBuilder*"/>
-				</instance-parameter>
-				<parameter name="stream_handle" transfer-ownership="none">
-					<type name="gint32" c:type="gint32"/>
-				</parameter>
-				<parameter name="time_field_name" transfer-ownership="none">
-					<type name="utf8" c:type="const gchar*"/>
-				</parameter>
-				<parameter name="text_field_name" transfer-ownership="none">
-					<type name="utf8" c:type="const gchar*"/>
-				</parameter>
-			</parameters>
-		</virtual-method>
 		<property name="id" readable="0" writable="1">
 			<doc xml:whitespace="preserve" filename="" line="0">Set an optional name to identify this track in a serialized configuration.</doc>
 			<type name="utf8" c:type="gchar*"/>
@@ -8697,27 +8657,6 @@ subtracks altogether only if no grouping fields are defined.
 				<parameters>
 					<parameter name="self" transfer-ownership="none">
 						<type name="Omni.TrackBuilder" c:type="OmniTrackBuilder*"/>
-					</parameter>
-				</parameters>
-			</callback>
-		</field>
-		<field name="add_text_detail">
-			<callback name="add_text_detail" c:type="add_text_detail">
-				<return-value transfer-ownership="full">
-					<type name="Omni.TextDetailBuilder" c:type="OmniTextDetailBuilder*"/>
-				</return-value>
-				<parameters>
-					<parameter name="self" transfer-ownership="none">
-						<type name="Omni.TrackBuilder" c:type="OmniTrackBuilder*"/>
-					</parameter>
-					<parameter name="stream_handle" transfer-ownership="none">
-						<type name="gint32" c:type="gint32"/>
-					</parameter>
-					<parameter name="time_field_name" transfer-ownership="none">
-						<type name="utf8" c:type="const gchar*"/>
-					</parameter>
-					<parameter name="text_field_name" transfer-ownership="none">
-						<type name="utf8" c:type="const gchar*"/>
 					</parameter>
 				</parameters>
 			</callback>
@@ -10980,15 +10919,6 @@ If it's set, top-down grouping will be disabled to avoid confusion.</doc>
 		<prerequisite name="Omni.ColumnBuilder"/>
 	</interface>
 	<record name="GroupColumnBuilderIface" c:type="OmniGroupColumnBuilderIface" glib:is-gtype-struct-for="GroupColumnBuilder">
-		<field name="parent_iface" readable="0" private="1">
-			<type name="GObject.TypeInterface" c:type="GTypeInterface"/>
-		</field>
-	</record>
-	<interface name="TextDetailBuilder" c:type="OmniTextDetailBuilder" c:symbol-prefix="text_detail_builder" glib:type-name="OmniTextDetailBuilder" glib:get-type="omni_text_detail_builder_get_type" glib:type-struct="TextDetailBuilderIface">
-		<doc xml:whitespace="preserve" filename="" line="0">Defines a text detail view.</doc>
-		<prerequisite name="Omni.DetailBuilder"/>
-	</interface>
-	<record name="TextDetailBuilderIface" c:type="OmniTextDetailBuilderIface" glib:is-gtype-struct-for="TextDetailBuilder">
 		<field name="parent_iface" readable="0" private="1">
 			<type name="GObject.TypeInterface" c:type="GTypeInterface"/>
 		</field>

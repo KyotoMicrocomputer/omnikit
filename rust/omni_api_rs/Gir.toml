@@ -338,10 +338,6 @@ name = "Omni.AggregationStreamBuilder"
 status = "generate"
 
 [[object]]
-name = "Omni.TextDetailBuilder"
-status = "generate"
-
-[[object]]
 name = "Omni.SummaryBuilder"
 status = "generate"
 
@@ -391,6 +387,7 @@ manual = [
     "GObject.Value",
     "GObject.ParamSpec",
 ]
+single_version_file = true
 
 # `build.rs` will add extra keys below; please do not create other sections
 # [tagref redacted]
