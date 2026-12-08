@@ -391,6 +391,7 @@ manual = [
     "GObject.Value",
     "GObject.ParamSpec",
 ]
+single_version_file = true
 
 # `build.rs` will add extra keys below; please do not create other sections
 # [tag:api_rs_gir_options_autogen]
